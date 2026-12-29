@@ -1,0 +1,22 @@
+[
+  { "id": "temp-30", "type": "warmth", "tempC": 30, "expectedWarmth": 2 },
+  { "id": "temp-25", "type": "warmth", "tempC": 25, "expectedWarmth": 2 },
+  { "id": "temp-24", "type": "warmth", "tempC": 24, "expectedWarmth": 3 },
+  { "id": "temp-18", "type": "warmth", "tempC": 18, "expectedWarmth": 3 },
+  { "id": "temp-17", "type": "warmth", "tempC": 17, "expectedWarmth": 5 },
+  { "id": "temp-10", "type": "warmth", "tempC": 10, "expectedWarmth": 5 },
+  { "id": "temp-9", "type": "warmth", "tempC": 9, "expectedWarmth": 7 },
+  { "id": "temp-2", "type": "warmth", "tempC": 2, "expectedWarmth": 7 },
+  { "id": "pick-warm-casual", "type": "pick", "tempC": 28, "raining": false, "occasion": "casual", "maxSpread": 2 },
+  { "id": "pick-mild-casual", "type": "pick", "tempC": 20, "raining": false, "occasion": "casual", "maxSpread": 2 },
+  { "id": "pick-rain-casual", "type": "pick", "tempC": 15, "raining": true, "occasion": "casual", "requireWaterproof": true },
+  { "id": "pick-rain-work", "type": "pick", "tempC": 14, "raining": true, "occasion": "work", "requireWaterproof": true },
+  { "id": "pick-cold-casual", "type": "pick", "tempC": 6, "raining": false, "occasion": "casual", "minWarmth": 5 },
+  { "id": "pick-formal-mild", "type": "pick", "tempC": 20, "raining": false, "occasion": "formal", "minFormality": 3.0 },
+  { "id": "rain-impossible", "type": "impossible_rain", "tempC": 18, "raining": true, "occasion": "casual" },
+  { "id": "no-repeat-yesterday", "type": "no_repeat", "tempC": 20, "raining": false, "occasion": "casual" },
+  { "id": "shift-warmer", "type": "warmer", "tempC": 20, "raining": false, "occasion": "casual", "warmerShift": 2 },
+  { "id": "shift-professional", "type": "professional", "tempC": 20, "raining": false, "occasion": "casual", "formalityShift": 1.5 },
+  { "id": "tag-rain-jacket", "type": "tag", "name": "Slate Waterproof Rain Jacket", "expectedKind": "outer", "expectedWaterproof": true },
+  { "id": "tag-black-loafers", "type": "tag", "name": "Black Leather Loafers", "expectedKind": "shoes", "expectedWaterproof": false }
+]

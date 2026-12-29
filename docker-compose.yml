@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: outfit-planner-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fold
+      POSTGRES_PASSWORD: fold_dev_password
+      POSTGRES_DB: outfit_planner
+    ports:
+      - "5436:5432"
+    volumes:
+      - fold_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fold -d outfit_planner"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  fold_pgdata:

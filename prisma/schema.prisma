@@ -1,0 +1,105 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum GarmentKind {
+  top
+  bottom
+  outer
+  shoes
+}
+
+enum Occasion {
+  casual
+  work
+  formal
+}
+
+model User {
+  id            String       @id @default(cuid())
+  name          String
+  email         String       @unique
+  passwordHash  String
+  aiDataConsent Boolean      @default(false)
+  createdAt     DateTime     @default(now())
+  items         ClosetItem[]
+  outfits       OutfitLog[]
+  aiUsages      AiTagUsage[]
+}
+
+model ClosetItem {
+  id            String      @id @default(cuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name          String
+  kind          GarmentKind
+  warmth        Int         // 0..4
+  formality     Int         // 1..5
+  waterproof    Boolean     @default(false)
+  color         String      @default("Neutral")
+  material      String      @default("Cotton")
+  imagePath     String?     // /garments/*.jpg for seeded demo or private UUID filename
+  isPrivateFile Boolean     @default(false)
+  tagSource     String      @default("manual") // manual | vision | rule-fallback
+  archived      Boolean     @default(false)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([userId, kind])
+}
+
+model OutfitLog {
+  id                String   @id @default(cuid())
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  wornDate          String   // YYYY-MM-DD
+  location          String
+  tempC             Float
+  raining           Boolean
+  occasion          Occasion
+  itemIds           String[]
+  itemNames         String[]
+  requiredWarmth    Int
+  achievedWarmth    Int
+  targetFormality   Float
+  achievedFormality Float
+  warmerShift       Int      @default(0)
+  formalityShift    Float    @default(0)
+  explanation       String
+  createdAt         DateTime @default(now())
+
+  @@index([userId, wornDate])
+}
+
+model WeatherCache {
+  id              String   @id @default(cuid())
+  cacheKey        String   @unique // location_lower:YYYY-MM-DDTHH
+  location        String
+  latitude        Float
+  longitude       Float
+  tempC           Float
+  precipitationMm Float
+  isRaining       Boolean
+  conditionLabel  String
+  source          String   // open-meteo | fallback
+  fetchedAt       DateTime @default(now())
+}
+
+model AiTagUsage {
+  id               String   @id @default(cuid())
+  userId           String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mode             String   // vision | rule-fallback
+  model            String?
+  inputTokens      Int      @default(0)
+  outputTokens     Int      @default(0)
+  estimatedCostUsd Float    @default(0)
+  createdAt        DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
